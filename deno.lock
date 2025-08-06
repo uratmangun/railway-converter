@@ -5,8 +5,6 @@
     "npm:@google/genai@*": "1.12.0",
     "npm:@google/generative-ai@0.21": "0.21.0",
     "npm:@radix-ui/react-slot@^1.2.3": "1.2.3_@types+react@19.1.9_react@19.1.1",
-    "npm:@stagewise-plugins/react@~0.6.2": "0.6.2_@stagewise+toolbar@0.6.2",
-    "npm:@stagewise/toolbar-react@~0.6.2": "0.6.2_@types+react@19.1.9_react@19.1.1",
     "npm:@tailwindcss/postcss@^4.1.11": "4.1.11",
     "npm:@tailwindcss/vite@^4.1.11": "4.1.11_vite@7.0.6__picomatch@4.0.3",
     "npm:@types/react-dom@^19.1.6": "19.1.7_@types+react@19.1.9",
@@ -630,23 +628,6 @@
       "integrity": "sha512-CvUo2ixeIQGtF6WvuB87XWqPQkoFAFqW+HUo/WzHwuHDvIwZCtjdWXoYCcr06iKGydiqTclC4jU/TNObC/xKZg==",
       "os": ["win32"],
       "cpu": ["x64"]
-    },
-    "@stagewise-plugins/react@0.6.2_@stagewise+toolbar@0.6.2": {
-      "integrity": "sha512-IZVWgxeO2GFQj8wTFacIkmlF7YlZn4T5MN3cyrYo5wdYo2RATGIX4+pugPmPYQUjq2Gm+OSLR2hxKfBq32Y2Qg==",
-      "dependencies": [
-        "@stagewise/toolbar"
-      ]
-    },
-    "@stagewise/toolbar-react@0.6.2_@types+react@19.1.9_react@19.1.1": {
-      "integrity": "sha512-fKgINBKCgUWzeSdP8Nfs5cSchCS4yf9bMOROnVqAgMbT77yGhZ4nYWGNL/nkaCAkE7uyrpSvtbHT4ut2PDoJLw==",
-      "dependencies": [
-        "@stagewise/toolbar",
-        "@types/react",
-        "react"
-      ]
-    },
-    "@stagewise/toolbar@0.6.2": {
-      "integrity": "sha512-WN7PWaOT6YQKjJYL4/85V5UU0eZEws+/UBT/J4wJOEbFxoluLuchqh7xVTmUZTtw0q0xpzlgX8Vb0kAZf/pjmw=="
     },
     "@tailwindcss/node@4.1.11": {
       "integrity": "sha512-yzhzuGRmv5QyU9qLNg4GTlYI6STedBWRE7NjxP45CsFYYq9taI0zJXZBMqIC/c8fViNLhmrbpSFS57EoxUmD6Q==",
@@ -2621,8 +2602,6 @@
       "dependencies": [
         "npm:@eslint/js@^9.30.1",
         "npm:@radix-ui/react-slot@^1.2.3",
-        "npm:@stagewise-plugins/react@~0.6.2",
-        "npm:@stagewise/toolbar-react@~0.6.2",
         "npm:@tailwindcss/postcss@^4.1.11",
         "npm:@tailwindcss/vite@^4.1.11",
         "npm:@types/react-dom@^19.1.6",
