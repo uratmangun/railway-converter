@@ -4,6 +4,7 @@ import getItemFunction from './functions/get-item.ts'
 import deleteItemFunction from './functions/delete-item.ts'
 import searchItemsFunction from './functions/search-items.ts'
 import initIndexFunction from './functions/init-index.ts'
+import healthFunction from './functions/health.ts'
 
 // Function registry - add new functions here
 const functions = {
@@ -12,6 +13,7 @@ const functions = {
   'delete-item': deleteItemFunction,
   'search-items': searchItemsFunction,
   'init-index': initIndexFunction,
+  'health': healthFunction,
 }
 
 export default {
@@ -60,11 +62,6 @@ export default {
       const availableFunctions = Object.keys(functions)
       const response = {
         message: 'Deno Deploy Function Router',
-        availableFunctions,
-        usage: availableFunctions.map(name => ({
-          function: name,
-          endpoints: [`${url.origin}/api/${name}`, `${url.origin}/${name}`],
-        })),
         timestamp: new Date().toISOString(),
       }
 

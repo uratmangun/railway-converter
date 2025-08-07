@@ -1,0 +1,104 @@
+# Railway configuration for multi-service deployment
+# This config deploys Deno backend and React frontend as separate services
+
+[build]
+# Global build settings that apply to all services
+nixPacksVersion = "1.27.0"
+
+# Backend Service - Deno Server
+[[services]]
+name = "backend"
+# Deno build configuration
+buildCommand = "curl -fsSL https://deno.land/install.sh | sh"
+startCommand = "deno task start"
+# Set Deno binary path for Railway
+nixPacks = """
+[phases.setup]
+nixPackages = ["deno"]
+"""
+# Health check for backend
+healthCheckPath = "/functions/health"
+healthCheckMaxRetries = 5
+# Environment variables specific to backend
+[services.backend.envs]
+PORT = "${{PORT}}"
+NODE_ENV = "production"
+DENO_DEPLOYMENT_ID = "${{RAILWAY_DEPLOYMENT_ID}}"
+REDIS_URL = "${{REDIS_URL}}"
+NOMIC_API_KEY = "${{NOMIC_API_KEY}}"
+# Mount path for the backend service
+[services.backend.domains]
+# The backend will be available at /functions/*
+pathPrefix = "/functions"
+
+# Frontend Service - React Vite App
+[[services]]
+name = "frontend"
+# React build configuration
+buildCommand = "pnpm install && pnpm run build"
+startCommand = "pnpm run preview --port $PORT --host 0.0.0.0"
+# Use Node.js for the frontend
+nixPacks = """
+[phases.setup]
+nixPackages = ["nodejs-20_x", "pnpm-9_x"]
+"""
+# Build directory for static files
+buildDirectory = "/"
+# Health check for frontend
+healthCheckPath = "/"
+healthCheckMaxRetries = 5
+# Environment variables specific to frontend
+[services.frontend.envs]
+NODE_ENV = "production"
+VITE_DENO_API_URL = "${{RAILWAY_BACKEND_URL}}"
+# Mount path for the frontend service (root)
+[services.frontend.domains]
+pathPrefix = "/"
+
+# Shared Environment Variables
+[deploy]
+# Restart policy for both services
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+# Deployment region (optional - Railway will auto-select if not specified)
+# region = "us-west1"
+
+# Redis 8 Service with RediSearch support
+[[services]]
+name = "redis"
+# Redis 8.2 - latest stable version with built-in search capabilities
+source = "redis:8.2"
+# Redis 8 configuration
+[services.redis.envs]
+REDIS_PASSWORD = "${{REDIS_PASSWORD}}"
+# Redis 8 has improved built-in search and JSON capabilities
+REDIS_ARGS = "--requirepass ${{REDIS_PASSWORD}}"
+# Expose Redis URL for other services
+[services.redis.variables]
+REDIS_URL = "redis://:${{REDIS_PASSWORD}}@redis.railway.internal:6379"
+
+# Volumes (for persistent storage if needed)
+# [[volumes]]
+# name = "uploads"
+# mountPath = "/app/uploads"
+# size = "10Gi"
+
+# Private Networking
+# Enable private networking between services
+[network]
+enablePrivateNetworking = true
+
+# Service Dependencies
+# Ensure backend starts before frontend
+[[services.frontend.depends_on]]
+service = "backend"
+condition = "service_healthy"
+
+# Monitoring and Observability
+[observability]
+# Enable logging for all services
+logging = true
+# Log level
+logLevel = "info"
+# Enable metrics collection
+metrics = true

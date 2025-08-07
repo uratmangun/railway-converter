@@ -76,12 +76,12 @@ jobs:
             --exclude=node_modules,dist,build,.git,src,public,*.md \
             --prod \
             --env=REDIS_URL="${{ secrets.REDIS_URL }}" \
-            --env=GOOGLE_AI_API_KEY="${{ secrets.GOOGLE_AI_API_KEY }}" \
+            --env=NOMIC_API_KEY="${{ secrets.NOMIC_API_KEY }}" \
             main.ts
         env:
           DENO_DEPLOY_TOKEN: ${{ secrets.DENO_DEPLOY_TOKEN }}
           REDIS_URL: ${{ secrets.REDIS_URL }}
-          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          NOMIC_API_KEY: ${{ secrets.NOMIC_API_KEY }}
 
       - name: Get Deno Deploy URL
         id: deno_url
